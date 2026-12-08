@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#0a1230" />
+        <title>الدنيا برد بره</title>
+        <meta name="description" content="صقيع بيتشال بإصبعك، وتحته قلب وكلمتين." />
+        <link rel="stylesheet" href="./main.css" />
+    </head>
+    <body>
+        <main class="page">
+            <div class="col">
+                <div class="brand"><img id="logo" alt="EL YASUO — by Mohamed Fawzy" /></div>
+                <div class="frost-wrap">
+                    <div class="frost-stage" id="stage">
+                        <canvas id="scene" class="frost-layer" aria-hidden="true"></canvas>
+                        <div class="frost-heart" aria-hidden="true">
+                            <svg viewBox="0 0 240 224" width="240" height="224" aria-hidden="true" focusable="false">
+                                <defs>
+                                    <linearGradient id="fr-body" x1="0.15" y1="0" x2="0.35" y2="1">
+                                        <stop offset="0" stop-color="#ff8791" />
+                                        <stop offset="0.38" stop-color="#ff3b4e" />
+                                        <stop offset="1" stop-color="#c2122a" />
+                                    </linearGradient>
+                                    <radialGradient id="fr-gloss" cx="0.36" cy="0.26" r="0.62">
+                                        <stop offset="0" stop-color="#ffffff" stop-opacity="0.55" />
+                                        <stop offset="0.42" stop-color="#ffb3bb" stop-opacity="0.16" />
+                                        <stop offset="1" stop-color="#ffb3bb" stop-opacity="0" />
+                                    </radialGradient>
+                                    <linearGradient id="fr-rim" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0" stop-color="#ffffff" stop-opacity="0.62" />
+                                        <stop offset="0.6" stop-color="#ffe3e7" stop-opacity="0.24" />
+                                        <stop offset="1" stop-color="#ffc9d0" stop-opacity="0.1" />
+                                    </linearGradient>
+                                    <radialGradient id="fr-shade" cx="0.5" cy="0.95" r="0.6">
+                                        <stop offset="0" stop-color="#7c0518" stop-opacity="0.35" />
+                                        <stop offset="1" stop-color="#7c0518" stop-opacity="0" />
+                                    </radialGradient>
+                                    <clipPath id="fr-clip">
+                                        <path d="M120 210C54 162 16 128 16 86 16 50 44 26 76 26c20 0 35 11 44 26 9-15 24-26 44-26 32 0 60 24 60 60 0 42-38 76-104 124z" />
+                                    </clipPath>
+                                </defs>
+                                <path d="M120 210C54 162 16 128 16 86 16 50 44 26 76 26c20 0 35 11 44 26 9-15 24-26 44-26 32 0 60 24 60 60 0 42-38 76-104 124z" fill="url(#fr-body)" />
+                                <g clip-path="url(#fr-clip)">
+                                    <rect x="0" y="0" width="240" height="224" fill="url(#fr-gloss)" />
+                                    <ellipse cx="74" cy="58" rx="27" ry="15" fill="#ffffff" opacity="0.34" transform="rotate(-26 74 58)" />
+                                    <rect x="0" y="0" width="240" height="224" fill="url(#fr-shade)" />
+                                </g>
+                                <path d="M120 210C54 162 16 128 16 86 16 50 44 26 76 26c20 0 35 11 44 26 9-15 24-26 44-26 32 0 60 24 60 60 0 42-38 76-104 124z" fill="none" stroke="url(#fr-rim)" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <div class="frost-fallback" aria-hidden="true"></div>
+                        <canvas id="frost" class="frost-layer frost-front" aria-hidden="true"></canvas>
+                        <canvas id="fx" class="frost-layer frost-fx" aria-hidden="true"></canvas>
+                        <div class="frost-words">
+                            <div class="frost-hint" id="hint" lang="en" dir="ltr">
+                                <p class="frost-hint-top" id="hint-top"></p>
+                                <p class="frost-hint-main" id="hint-main"></p>
+                            </div>
+                            <div class="frost-msg" id="msg">
+                                <h2 class="frost-h1" id="headline"></h2>
+                                <p class="frost-sub" id="subline"></p>
+                            </div>
+                        </div>
+                        <button type="button" class="frost-audio" id="mute" data-muted="false" aria-label="كتم الصوت" aria-pressed="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="M4 9.4h3.3L12 5.5v13L7.3 14.6H4z" fill="currentColor" />
+                                <g class="ico-sound">
+                                    <path d="M15.4 9.3a3.7 3.7 0 010 5.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none" />
+                                    <path d="M18.1 6.7a7.2 7.2 0 010 10.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none" />
+                                </g>
+                                <g class="ico-muted">
+                                    <path d="M15.6 9.6l4.6 4.8M20.2 9.6l-4.6 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none" />
+                                </g>
+                            </svg>
+                        </button>
+                    </div>
+                    <button type="button" class="frost-clear" id="clear"></button>
+                </div>
+            </div>
+        </main>
+        <script type="module" src="./main.js"></script>
+    </body>
+</html>
